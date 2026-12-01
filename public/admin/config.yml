@@ -30,8 +30,9 @@ collections:
     label: Products
     label_singular: Product
     description: >-
-      Everything shown on the Collection page. Changes go live on the website
-      about 2 minutes after you press Publish.
+      Everything shown on the Collection page. Click a product to change it, or
+      “+ Product” to add one. Changes go live about 2 minutes after you press
+      Publish. Stuck? Click Help at the top.
     folder: src/content/products
     extension: json
     format: json
@@ -46,7 +47,15 @@ collections:
     view_groups:
       - { label: Category, field: category }
     fields:
-      - { label: Name, name: name, widget: string }
+      - label: Name
+        name: name
+        widget: string
+        hint: "As customers will see it, e.g. Juice Glasses. For a new product this also becomes its web address, so check the spelling."
+      - label: Photo
+        name: image
+        widget: image
+        choose_url: false
+        hint: "Bright, clear and square-ish works best. Big phone photos are fine; the website shrinks them."
       - label: Category
         name: category
         widget: relation
@@ -55,36 +64,45 @@ collections:
         search_fields: ["categories.*.name"]
         display_fields: ["categories.*.name"]
         value_field: "categories.*.id"
-      - { label: Price in KES, name: price, widget: number, value_type: int, min: 0 }
+        hint: "To add a new category, go to Site settings → Product categories."
+      - label: Price in KES
+        name: price
+        widget: number
+        value_type: int
+        min: 0
+        hint: "Numbers only, no commas, e.g. 1500"
       - label: "Is this a starting price? (shows as “From KES …”)"
         name: priceFrom
         widget: boolean
         default: false
+        hint: "Switch on when the final price depends on the order, e.g. engraving or custom sets."
       - label: What the price covers
         name: unit
         widget: string
         required: false
         hint: "For example: Per glass, Set of 6, Per piece"
-      - label: Photo
-        name: image
-        widget: image
-        hint: "A clear, square-ish photo works best. Large phone photos are fine; the website shrinks them."
-      - { label: Description, name: description, widget: text }
+      - label: Description
+        name: description
+        widget: text
+        hint: "One or two sentences: what it is, its size or what's included, and what it's good for."
       - label: Position in the list
         name: order
         widget: number
         value_type: int
         default: 1000
         required: false
-        hint: "Lower numbers show first. Current products use 10, 20, 30 … so you can slot one in between."
+        hint: "Lower numbers show first. Products use 10, 20, 30 … so to slot one between 20 and 30, use 25."
       - label: Hide from the website
         name: hidden
         widget: boolean
         default: false
-        hint: "Keeps the product saved here but takes it off the website, e.g. when out of stock."
+        hint: "Keeps the product saved here but takes it off the website, e.g. when out of stock. Safer than deleting."
 
   - name: site
     label: Site settings
+    description: >-
+      Product categories, contact details and the sale banner. Only the site's
+      admins can change contact details and the sale banner.
     editor: { preview: false }
     files:
       - name: contact
@@ -171,4 +189,4 @@ collections:
                 hint: "Used to link products to this category. Don't change it for an existing category, or its products will lose their category."
               - { label: Name, name: name, widget: string }
               - { label: Subtitle, name: sub, widget: string }
-              - { label: Photo, name: image, widget: image }
+              - { label: Photo, name: image, widget: image, choose_url: false }
