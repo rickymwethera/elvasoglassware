@@ -1,0 +1,218 @@
+/* El Vaso look for the /admin editor (Decap CMS 3.17.3).
+   Decap styles its parts with generated class names that end in the part's
+   name, e.g. "css-1x2y3z-AppHeader-css", so we match on that name.
+   "body" in front of each rule makes it win over Decap's own styles.
+   If Decap is upgraded and a name changes, that rule simply stops applying. */
+:root {
+  --ev-green: #123d32;
+  --ev-ink: #15362c;
+  --ev-terracotta: #b94b30;
+  --ev-sand: #f9eee4;
+  --ev-cream: #fffdf9;
+  --ev-muted: #687069;
+}
+
+body {
+  font-family: "DM Sans", sans-serif !important;
+  background: var(--ev-cream) !important;
+  color: var(--ev-ink);
+}
+
+/* ---- Top bar ---- */
+body [class*="-AppHeader-css"] {
+  background: var(--ev-green);
+  box-shadow: none;
+}
+body [class*="-AppHeaderNavLink"],
+body .ev-help {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 500;
+}
+body [class*="-AppHeaderNavLink"]:hover,
+body [class*="-AppHeaderNavLink"].header-link-active,
+body [class*="-AppHeaderNavLink"][aria-current="page"],
+body .ev-help:hover {
+  color: #fff !important;
+}
+body [class*="-AppHeaderNavLink"] svg,
+body [class*="-AppHeaderNavLink"] [class*="-IconWrapper"] {
+  color: inherit !important;
+}
+body .ev-help {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 16px;
+  text-decoration: none;
+}
+body .ev-help::before {
+  content: "?";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+body [class*="-AppHeaderSiteLink"] {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+body [class*="-AppHeaderSiteLink"]:hover {
+  color: #fff !important;
+}
+body [class*="-AppHeaderQuickNewButton"] {
+  background: var(--ev-terracotta) !important;
+  color: #fff !important;
+}
+
+/* ---- Buttons ---- */
+body [class*="-CollectionTopNewButton"] {
+  background: var(--ev-terracotta) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 0 22px !important;
+  font-weight: 600 !important;
+}
+body [class*="-PublishedToolbarButton"],
+body [class*="-PublishedToolbarButton"] *,
+body [class*="-ToolbarDropdown"] [class*="-StyledDropdownButton"] {
+  border-radius: 999px !important;
+}
+
+/* ---- Side menu and headings ---- */
+body [class*="-SidebarHeading"],
+body [class*="-CollectionTopHeading"] {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 600 !important;
+  color: var(--ev-ink) !important;
+}
+body [class*="-SidebarNavLink"] {
+  color: var(--ev-ink) !important;
+}
+body [class*="-SidebarNavLink"].sidebar-active {
+  color: var(--ev-terracotta) !important;
+  background: var(--ev-sand) !important;
+  border-left-color: var(--ev-terracotta) !important;
+}
+body [class*="-SidebarNavLink"] svg {
+  color: inherit !important;
+}
+body [class*="-card-card"] {
+  border-radius: 14px !important;
+}
+
+/* ---- Product cards: photo on top, name and price underneath ---- */
+body [class*="-GridCard-card"] {
+  width: 240px !important;
+  height: auto !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(21, 54, 44, 0.08) !important;
+}
+body [class*="-GridCard-card"]:hover {
+  box-shadow: 0 8px 26px rgba(21, 54, 44, 0.16) !important;
+}
+body [class*="-GridCardLink"] {
+  display: flex !important;
+  flex-direction: column-reverse;
+  height: auto !important;
+}
+body [class*="-GridCard-card"] [class*="-StyledImage"] {
+  height: 200px !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+body [class*="-GridCard-card"] [class*="-CardBody"] {
+  height: auto !important;
+  min-height: 64px;
+  padding: 12px 14px 14px !important;
+}
+body [class*="-CardHeading"] {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  color: var(--ev-ink) !important;
+}
+body [class*="-ListCardTitle"] {
+  color: var(--ev-ink) !important;
+}
+body [class*="-GroupHeading"] {
+  font-family: "Playfair Display", Georgia, serif !important;
+  color: var(--ev-ink) !important;
+}
+
+/* ---- Editing form ---- */
+body [class*="-FieldLabel"] {
+  font-size: 13px !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+body [class*="-ControlHint"] {
+  color: var(--ev-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+/* ---- Phones ---- */
+@media (max-width: 799px) {
+  body [class*="-AppHeaderSiteLink"],
+  body [class*="-AppHeaderQuickNewButton"] {
+    display: none !important;
+  }
+  body [class*="-AppHeaderNavLink"],
+  body .ev-help {
+    padding: 0 10px !important;
+    font-size: 15px !important;
+  }
+  /* Stack the side menu above the list instead of squeezing it beside it. */
+  body [class*="-CollectionContainer"] {
+    flex-direction: column !important;
+    margin: 12px !important;
+    padding: 0 !important;
+  }
+  body [class*="-SidebarContainer"] {
+    position: static !important;
+    width: auto !important;
+    margin: 0 0 12px !important;
+  }
+  body [class*="-CollectionMain"] {
+    padding-left: 0 !important;
+    width: 100% !important;
+  }
+  body [class*="-CollectionTopContainer"],
+  body [class*="-CollectionControlsContainer"] {
+    max-width: 100% !important;
+  }
+  body [class*="-CardsGrid"] {
+    margin-left: 0 !important;
+  }
+  body [class*="-GridCard-card"] {
+    width: calc(50% - 6px) !important;
+    margin: 0 0 12px !important;
+  }
+  body [class*="-CardsGrid"] {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  body [class*="-GridCard-card"] [class*="-StyledImage"] {
+    height: 140px !important;
+  }
+  body [class*="-CardHeading"] {
+    font-size: 14px !important;
+  }
+  /* Editor: hide the preview and let the form use the full width. */
+  body [class*="-PreviewPaneContainer"]:not([class*="-ControlPaneContainer"]) {
+    display: none !important;
+  }
+  body [class*="-ToolbarSectionMeta"],
+  body [class*="-BackCollection"] {
+    display: none !important;
+  }
+}

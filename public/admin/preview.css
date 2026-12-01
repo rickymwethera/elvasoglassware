@@ -1,0 +1,113 @@
+/* Styles for the product preview in /admin (see admin.js). Colours and fonts
+   match the website. */
+body {
+  margin: 0;
+  background: #fffdf9;
+  color: #15362c;
+  font-family: "DM Sans", sans-serif;
+}
+.pv {
+  padding: 24px;
+  max-width: 760px;
+}
+.pv-label {
+  margin: 8px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #687069;
+}
+.pv-warn {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f9eee4;
+  color: #b94b30;
+  font-weight: 600;
+}
+.pv-card {
+  width: 260px;
+  margin-bottom: 32px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(21, 54, 44, 0.1);
+}
+.pv-card-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.pv-card-info {
+  padding: 14px 16px 18px;
+}
+.pv-card-name,
+.pv-page h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+}
+.pv-card-name {
+  font-size: 18px;
+}
+.pv-card-cat,
+.pv-page-cat {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #687069;
+}
+.pv-card-price,
+.pv-page-price {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #b94b30;
+}
+.pv-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.pv-page-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.pv-page h1 {
+  margin: 6px 0 0;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.pv-page-desc {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.pv-button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #123d32;
+  color: #fff;
+  font-weight: 600;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  background: #f9eee4;
+  color: #b94b30;
+  font-weight: 600;
+}
+.pv-note {
+  margin-top: 28px;
+  font-size: 13px;
+  color: #687069;
+}
+@media (max-width: 560px) {
+  .pv-page {
+    grid-template-columns: 1fr;
+  }
+}
